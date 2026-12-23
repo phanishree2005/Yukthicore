@@ -37,7 +37,25 @@ YUKTICORE solves these by enforcing **completeness verification**, **isolated di
 
 ---
 
-## 3. Core Modules & Capabilities
+## 3. Screenshots
+
+### Landing Page
+![YUKTICORE Landing Page](docs/screenshots/landing.png)
+
+### IDE Workspace (Monaco Editor, Code Intelligence, Humanizer & Validation)
+![YUKTICORE Workspace](docs/screenshots/workspace.png)
+
+### Compiler Explorer & NVIDIA GPU Intelligence
+| Compiler Explorer | NVIDIA GPU Intelligence |
+|---|---|
+| ![Compiler Explorer](docs/screenshots/compiler.png) | ![GPU Intelligence](docs/screenshots/gpu.png) |
+
+### Benchmark Lab
+![Benchmark Lab](docs/screenshots/benchmarks.png)
+
+---
+
+## 4. Core Modules & Capabilities
 
 | Module | Purpose | Key Techniques |
 |---|---|---|
