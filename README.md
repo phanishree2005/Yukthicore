@@ -11,6 +11,7 @@
 [![Next.js](https://img.shields.io/badge/Next.js-16-090B0E?style=flat-square&logo=nextdotjs&logoColor=34D399)](https://nextjs.org/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-38BDF8?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-38BDF8?style=flat-square&logo=docker&logoColor=white)](https://www.docker.com/)
+[![YUKTICORE CI](https://github.com/phanishree2005/Yukthicore/actions/workflows/ci.yml/badge.svg)](https://github.com/phanishree2005/Yukthicore/actions/workflows/ci.yml)
 
 </div>
 
@@ -187,9 +188,10 @@ cd backend
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
-Verify frontend TypeScript compilation and Next.js production build:
+Verify frontend unit tests, TypeScript compilation, and Next.js production build:
 ```powershell
 cd frontend
+npm test
 npm run build
 ```
 
@@ -197,7 +199,7 @@ npm run build
 
 ## 10. Security Model & Limitations
 
-- **Subprocess Isolation**: Untrusted user code is never executed inside the FastAPI process. Validation and benchmarking run inside short-lived `tempfile.TemporaryDirectory` sandboxes with stripped environment variables (`_restricted_env()`) and strict execution timeouts (`SANDBOX_TIMEOUT_SECONDS`).
+- **Subprocess & Container Isolation**: Untrusted user code is never executed inside the FastAPI process. Validation and benchmarking run inside short-lived `tempfile.TemporaryDirectory` sandboxes with stripped environment variables (`_restricted_env()`) and strict execution timeouts (`SANDBOX_TIMEOUT_SECONDS`). Setting `SANDBOX_ALLOW_DOCKER=true` runs code inside ephemeral hardened Docker containers (`--network none --read-only --pids-limit 64 --memory 256m --cpus 0.5`).
 - **Secret Protection**: API keys remain exclusively in `backend/.env` and are never returned by any API endpoint or stored in the browser.
 - **No Retained Source Code**: The database history table persists only operation metadata, summaries, and numeric metrics.
 - **Honest Environment Limitations**:
