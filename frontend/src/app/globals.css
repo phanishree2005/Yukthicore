@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+:root {
+  --background: #090b0e;
+  --surface: #10141a;
+  --surface-elevated: #161c24;
+  --border: #222a35;
+  --foreground: #eef2f6;
+  --muted: #94a3b8;
+  --emerald-primary: #059669;
+  --mint-accent: #34d399;
+  --subtle-blue: #38bdf8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+/* Custom subtle scrollbars for IDE panels */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #090b0e;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #222a35;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #2f3a48;
+}
